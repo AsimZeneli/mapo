@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapo Restaurant — Gjirokastër, Albania</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf8f3;
+    --stone: #c9b99a;
+    --deep-brown: #2a1f14;
+    --mid-brown: #5c3d2e;
+    --gold: #b8955a;
+    --gold-light: #d4a96a;
+    --terracotta: #c4622d;
+    --dark-bg: #1a1208;
+    --text-dark: #1e1408;
+    --text-muted: #7a6b58;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark-bg);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ───── CURSOR ───── */
+  body { cursor: none; }
+  #cursor {
+    position: fixed; top: 0; left: 0; z-index: 9999;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    transition: transform .15s ease, background .2s;
+    transform: translate(-50%,-50%);
+  }
+  #cursor-ring {
+    position: fixed; top: 0; left: 0; z-index: 9998;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(184,149,90,.4);
+    border-radius: 50%;
+    pointer-events: none;
+    transition: transform .4s ease;
+    transform: translate(-50%,-50%);
+  }
+
+  /* ───── NAV ───── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 60px;
+    background: linear-gradient(to bottom, rgba(26,18,8,.95) 0%, transparent 100%);
+    transition: background .4s;
+  }
+  nav.scrolled { background: rgba(26,18,8,.97); padding: 18px 60px; }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; letter-spacing: .25em;
+    color: var(--gold); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 38px; list-style: none; }
+  .nav-links a {
+    color: rgba(245,240,232,.7); text-decoration: none;
+    font-size: .78rem; letter-spacing: .2em; text-transform: uppercase;
+    transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-reserve {
+    border: 1px solid var(--gold);
+    padding: 10px 24px;
+    color: var(--gold) !important;
+    transition: background .3s, color .3s !important;
+  }
+  .nav-reserve:hover { background: var(--gold) !important; color: var(--dark-bg) !important; }
+
+  /* ───── HERO ───── */
+  #hero {
+    position: relative; height: 100vh; min-height: 700px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 60% 40%, rgba(196,98,45,.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 70%, rgba(184,149,90,.12) 0%, transparent 50%),
+      linear-gradient(160deg, #1a1208 0%, #2a1a0a 50%, #1a1208 100%);
+  }
+  .hero-texture {
+    position: absolute; inset: 0; opacity: .04;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a96a' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-line {
+    position: absolute; width: 1px; height: 140px; bottom: 0;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    animation: lineDrop 2s ease-out 1s both;
+  }
+  @keyframes lineDrop { from { height: 0; opacity: 0; } to { height: 140px; opacity: 1; } }
+
+  .hero-eyebrow {
+    font-size: .72rem; letter-spacing: .4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+    animation: fadeUp .9s ease .3s both;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 8.5rem);
+    font-weight: 300; line-height: .92;
+    color: var(--cream);
+    animation: fadeUp .9s ease .5s both;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    margin-top: 28px; font-size: .9rem; letter-spacing: .15em;
+    color: rgba(245,240,232,.55); text-transform: uppercase;
+    animation: fadeUp .9s ease .7s both;
+  }
+  .hero-cta {
+    margin-top: 52px; display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp .9s ease .9s both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--dark-bg);
+    padding: 15px 40px; font-family: 'Jost', sans-serif;
+    font-size: .78rem; letter-spacing: .2em; text-transform: uppercase;
+    text-decoration: none; transition: background .3s, transform .2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(245,240,232,.35); color: var(--cream);
+    padding: 15px 40px; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase;
+    text-decoration: none; transition: border-color .3s, color .3s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ───── SECTIONS BASE ───── */
+  section { position: relative; }
+  .section-label {
+    font-size: .68rem; letter-spacing: .4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 300;
+    line-height: 1.1; color: var(--cream);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .divider {
+    width: 60px; height: 1px; background: var(--gold);
+    margin: 28px 0;
+  }
+
+  /* ───── ABOUT ───── */
+  #about {
+    padding: 120px 60px;
+    background: var(--warm-white); color: var(--text-dark);
+  }
+  #about .section-title { color: var(--text-dark); }
+  #about .section-label { color: var(--terracotta); }
+  #about .divider { background: var(--terracotta); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    max-width: 1200px; margin: 60px auto 0;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 1.05rem; line-height: 1.85; color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+    padding-top: 20px;
+  }
+  .stat-item { border-left: 2px solid var(--stone); padding-left: 20px; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 3rem;
+    color: var(--mid-brown); font-weight: 300;
+  }
+  .stat-label { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); }
+  .about-image-wrap {
+    position: relative; overflow: hidden;
+  }
+  .about-image-placeholder {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #e8dcc8 0%, #d4c4a8 50%, #c0aa88 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .about-image-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cdefs%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.08'/%3E%3C/svg%3E");
+  }
+  .image-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 40px 30px 30px;
+    background: linear-gradient(to top, rgba(42,31,20,.7), transparent);
+    color: white; font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-style: italic;
+  }
+  .photo-icon { font-size: 4rem; opacity: .3; color: var(--mid-brown); }
+
+  /* ───── MENU ───── */
+  #menu {
+    padding: 120px 60px;
+    background: var(--dark-bg);
+  }
+  .menu-header { max-width: 1200px; margin: 0 auto 70px; }
+  .menu-tabs {
+    display: flex; gap: 0; flex-wrap: wrap;
+    border-bottom: 1px solid rgba(245,240,232,.1);
+    margin-top: 50px;
+  }
+  .menu-tab {
+    padding: 14px 32px; cursor: pointer;
+    font-size: .78rem; letter-spacing: .2em; text-transform: uppercase;
+    color: rgba(245,240,232,.4); border-bottom: 2px solid transparent;
+    transition: color .3s, border-color .3s;
+    border: none; background: none;
+    font-family: 'Jost', sans-serif;
+  }
+  .menu-tab.active, .menu-tab:hover {
+    color: var(--gold); border-bottom-color: var(--gold);
+  }
+  .menu-panel { display: none; padding-top: 60px; max-width: 1200px; margin: 0 auto; }
+  .menu-panel.active { display: block; }
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .menu-item {
+    padding: 28px 32px;
+    background: rgba(255,255,255,.02);
+    border: 1px solid rgba(255,255,255,.04);
+    transition: background .3s;
+    display: flex; justify-content: space-between; gap: 20px;
+    align-items: flex-start;
+  }
+  .menu-item:hover { background: rgba(184,149,90,.06); }
+  .menu-item-info { flex: 1; }
+  .menu-item-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;
+    color: var(--cream); margin-bottom: 6px;
+  }
+  .menu-item-desc { font-size: .82rem; color: var(--text-muted); line-height: 1.6; }
+  .menu-item-price {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+    color: var(--gold); white-space: nowrap;
+  }
+  .menu-item-badge {
+    display: inline-block; font-size: .6rem; letter-spacing: .15em;
+    text-transform: uppercase; padding: 3px 8px;
+    background: rgba(196,98,45,.2); color: var(--terracotta);
+    margin-top: 6px;
+  }
+
+  /* ───── GALLERY ───── */
+  #gallery {
+    padding: 120px 60px;
+    background: #120d06;
+  }
+  .gallery-header { max-width: 1200px; margin: 0 auto 60px; }
+  .gallery-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(3, 220px);
+    gap: 6px;
+  }
+  .gallery-cell {
+    background: linear-gradient(135deg, #2a1f14, #3d2c1a);
+    overflow: hidden; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .4s;
+  }
+  .gallery-cell:hover { transform: scale(1.02); z-index: 2; }
+  .gallery-cell:nth-child(1) { grid-column: 1/5; grid-row: 1/3; }
+  .gallery-cell:nth-child(2) { grid-column: 5/9; grid-row: 1/2; }
+  .gallery-cell:nth-child(3) { grid-column: 9/13; grid-row: 1/2; }
+  .gallery-cell:nth-child(4) { grid-column: 5/8; grid-row: 2/3; }
+  .gallery-cell:nth-child(5) { grid-column: 8/13; grid-row: 2/3; }
+  .gallery-cell:nth-child(6) { grid-column: 1/4; grid-row: 3/4; }
+  .gallery-cell:nth-child(7) { grid-column: 4/7; grid-row: 3/4; }
+  .gallery-cell:nth-child(8) { grid-column: 7/10; grid-row: 3/4; }
+  .gallery-cell:nth-child(9) { grid-column: 10/13; grid-row: 3/4; }
+  .gallery-cell-label {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 18px 14px;
+    background: linear-gradient(to top, rgba(0,0,0,.7), transparent);
+    font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+    color: rgba(255,255,255,.7);
+  }
+  .gallery-icon { font-size: 2.5rem; opacity: .2; }
+
+  /* ───── REVIEWS ───── */
+  #reviews {
+    padding: 120px 60px;
+    background: var(--warm-white); color: var(--text-dark);
+  }
+  #reviews .section-title { color: var(--text-dark); }
+  #reviews .section-label { color: var(--terracotta); }
+  #reviews .divider { background: var(--terracotta); }
+  .reviews-header { max-width: 1200px; margin: 0 auto 70px; }
+  .reviews-layout { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 70px; }
+  .rating-summary { padding: 50px 40px; background: var(--deep-brown); color: var(--cream); text-align: center; }
+  .rating-big {
+    font-family: 'Cormorant Garamond', serif; font-size: 6rem;
+    color: var(--gold); line-height: 1;
+  }
+  .rating-stars { font-size: 1.4rem; color: var(--gold); margin: 10px 0 5px; letter-spacing: 4px; }
+  .rating-count { font-size: .8rem; letter-spacing: .15em; color: rgba(245,240,232,.5); margin-bottom: 30px; }
+  .rating-bars { text-align: left; }
+  .rating-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: .78rem; }
+  .rating-bar-row span:first-child { width: 12px; color: rgba(245,240,232,.6); }
+  .bar-bg { flex: 1; height: 4px; background: rgba(255,255,255,.1); }
+  .bar-fill { height: 100%; background: var(--gold); }
+  .badge-ta { display: inline-block; margin-top: 24px; padding: 8px 16px; background: var(--gold); color: var(--dark-bg); font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; }
+  .reviews-list { display: flex; flex-direction: column; gap: 28px; }
+  .review-card {
+    background: white; padding: 36px 36px 30px;
+    border-left: 3px solid transparent;
+    transition: border-color .3s;
+    box-shadow: 0 2px 20px rgba(0,0,0,.06);
+  }
+  .review-card:hover { border-left-color: var(--gold); }
+  .review-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+  .reviewer-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--text-dark); }
+  .review-meta { font-size: .75rem; color: var(--text-muted); margin-top: 2px; letter-spacing: .1em; }
+  .review-stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+  .review-title { font-size: .9rem; font-weight: 500; color: var(--mid-brown); margin-bottom: 10px; letter-spacing: .05em; }
+  .review-text { font-size: .9rem; line-height: 1.75; color: var(--text-muted); }
+  .review-form-wrap { max-width: 1200px; margin: 60px auto 0; }
+  .review-form-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--text-dark); margin-bottom: 30px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-field { display: flex; flex-direction: column; gap: 8px; }
+  .form-field.full { grid-column: 1/-1; }
+  .form-field label { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); }
+  .form-field input, .form-field textarea, .form-field select {
+    border: 1px solid #ddd; padding: 14px 16px;
+    font-family: 'Jost', sans-serif; font-size: .9rem;
+    background: white; color: var(--text-dark);
+    outline: none; transition: border-color .3s;
+    resize: vertical;
+  }
+  .form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--gold); }
+  .star-select { display: flex; gap: 6px; margin-top: 4px; }
+  .star-btn {
+    font-size: 1.5rem; cursor: pointer; color: #ddd;
+    transition: color .2s; background: none; border: none;
+  }
+  .star-btn.active { color: var(--gold); }
+  .submit-btn {
+    margin-top: 10px; background: var(--deep-brown); color: var(--cream);
+    padding: 16px 44px; border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: .78rem;
+    letter-spacing: .2em; text-transform: uppercase; transition: background .3s;
+  }
+  .submit-btn:hover { background: var(--mid-brown); }
+  .form-success {
+    display: none; padding: 20px 24px;
+    background: rgba(90,140,90,.1); border: 1px solid rgba(90,140,90,.3);
+    color: #4a8a4a; font-size: .9rem; margin-top: 16px;
+  }
+
+  /* ───── INFO ───── */
+  #info {
+    padding: 120px 60px;
+    background: var(--dark-bg);
+  }
+  .info-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 60px; }
+  .info-block-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;
+    color: var(--gold); margin-bottom: 24px; font-weight: 300;
+  }
+  .hours-list { list-style: none; }
+  .hours-list li {
+    display: flex; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.06);
+    font-size: .88rem; color: rgba(245,240,232,.65);
+  }
+  .hours-list li span:last-child { color: var(--cream); }
+  .hours-list li.today { color: var(--gold); }
+  .hours-list li.today span:last-child { color: var(--gold); }
+  .contact-item { display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; }
+  .contact-icon { color: var(--gold); font-size: 1rem; margin-top: 2px; width: 20px; flex-shrink: 0; }
+  .contact-text { font-size: .88rem; color: rgba(245,240,232,.7); line-height: 1.6; }
+  .contact-text a { color: var(--gold); text-decoration: none; }
+  .map-placeholder {
+    width: 100%; aspect-ratio: 1/1;
+    background: linear-gradient(135deg, #2a1f14, #1a1208);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; color: rgba(245,240,232,.3); font-size: .8rem;
+    letter-spacing: .1em; border: 1px solid rgba(255,255,255,.06);
+  }
+  .map-placeholder span { font-size: 2.5rem; }
+
+  /* ───── FOOTER ───── */
+  footer {
+    background: #0e0a04; padding: 60px 60px 40px;
+    border-top: 1px solid rgba(255,255,255,.05);
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 30px;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 2rem;
+    color: var(--gold); font-weight: 300; letter-spacing: .2em;
+  }
+  .footer-tagline { font-size: .78rem; color: rgba(245,240,232,.3); letter-spacing: .15em; margin-top: 6px; }
+  .footer-nav { display: flex; gap: 30px; flex-wrap: wrap; }
+  .footer-nav a { color: rgba(245,240,232,.4); font-size: .78rem; letter-spacing: .15em; text-decoration: none; text-transform: uppercase; transition: color .3s; }
+  .footer-nav a:hover { color: var(--gold); }
+  .footer-copy { max-width: 1200px; margin: 40px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,.04); text-align: center; font-size: .75rem; color: rgba(245,240,232,.2); letter-spacing: .1em; }
+
+  /* ───── SCROLL REVEAL ───── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ───── RESERVATION MODAL ───── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,.85); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--warm-white); width: 560px; max-width: 95vw;
+    padding: 60px 50px; position: relative; max-height: 90vh; overflow-y: auto;
+  }
+  .modal-close {
+    position: absolute; top: 20px; right: 24px; background: none; border: none;
+    font-size: 1.5rem; cursor: pointer; color: var(--text-muted); line-height: 1;
+  }
+  .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--text-dark); margin-bottom: 8px; }
+  .modal-sub { font-size: .85rem; color: var(--text-muted); margin-bottom: 36px; letter-spacing: .05em; }
+  .modal .form-field label { color: var(--text-muted); }
+  .modal .form-field input, .modal .form-field select { border-color: #ddd; }
+  .modal .submit-btn { background: var(--deep-brown); width: 100%; margin-top: 20px; }
+
+  /* ───── FLOATING RESERVE BTN ───── */
+  .float-btn {
+    position: fixed; bottom: 36px; right: 36px; z-index: 90;
+    background: var(--gold); color: var(--dark-bg);
+    padding: 16px 32px; font-size: .75rem; letter-spacing: .2em;
+    text-transform: uppercase; border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif; transition: background .3s, transform .2s;
+    box-shadow: 0 8px 30px rgba(184,149,90,.3);
+  }
+  .float-btn:hover { background: var(--gold-light); transform: translateY(-3px); }
+
+  /* ───── RESPONSIVE ───── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 30px; }
+    .nav-links { display: none; }
+    #about, #menu, #gallery, #reviews, #info, footer { padding: 80px 30px; }
+    .about-grid { grid-template-columns: 1fr; gap: 50px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .reviews-layout { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-cell { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 1; }
+    .form-grid { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">MAPO</a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#info">Visit Us</a></li>
+    <li><a href="#" class="nav-reserve" onclick="openModal(event)">Reserve</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div style="position:relative;z-index:2;text-align:center;padding:0 30px">
+    <p class="hero-eyebrow">Gjirokastër, Albania · Est. Since the Cobblestones</p>
+    <h1 class="hero-title">MAPO<br><em>Restaurant</em></h1>
+    <p class="hero-sub">Mediterranean · Albanian · #1 in Gjirokastër</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#" class="btn-outline" onclick="openModal(event)">Make a Reservation</a>
+    </div>
+  </div>
+  <div class="hero-line"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div style="max-width:1200px;margin:0 auto">
+    <p class="section-label reveal">Our Story</p>
+    <h2 class="section-title reveal">Where Ottoman stones<br><em>meet modern soul</em></h2>
+    <div class="divider reveal"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Nestled at the heart of Gjirokastër's old bazaar — on Sheshi Çerçiz Topulli, just where the cobblestones begin — Mapo is more than a restaurant. It is a place where 2,000 years of layered history becomes the backdrop for every meal.</p>
+      <p>A family-run establishment with a surprisingly modern spirit, Mapo bridges the gap between beloved Albanian tradition and contemporary international cuisine. The menu changes with the seasons; if it isn't in season, it isn't on the table.</p>
+      <p>Whether you're starting your morning with a smoothie and exceptional coffee, sharing a slow lunch of Tavë Kosi and local wine with friends, or savouring Pasha's soup at dusk while the old city glows — Mapo is always the right choice.</p>
+      <div class="about-stats">
+        <div class="stat-item">
+          <div class="stat-num">#1</div>
+          <div class="stat-label">in Gjirokastër<br>on TripAdvisor</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">117+</div>
+          <div class="stat-label">Guest Reviews</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4.1</div>
+          <div class="stat-label">Average Rating</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">7AM</div>
+          <div class="stat-label">Open Daily<br>Until 11 PM</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-image-wrap reveal">
+      <div class="about-image-placeholder">
+        <div style="text-align:center">
+          <div class="photo-icon">🏛️</div>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;color:#7a6b58;margin-top:12px">Mapo Restaurant</p>
+          <p style="font-size:.75rem;color:#9a8b78;letter-spacing:.15em;text-transform:uppercase;margin-top:6px">Gjirokastër Old Town</p>
+        </div>
+        <div class="image-caption">"An institution at the heart of the old city"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <p class="section-label">The Menu</p>
+    <h2 class="section-title">Crafted with <em>local<br>ingredients & love</em></h2>
+    <div class="divider"></div>
+    <p style="color:rgba(245,240,232,.5);font-size:.9rem;line-height:1.8;max-width:560px">Our menu celebrates the seasons of southern Albania. Dishes are prepared fresh daily using ingredients sourced from local farms and markets.</p>
+  </div>
+
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="switchTab(event,'breakfast')">Breakfast</button>
+      <button class="menu-tab" onclick="switchTab(event,'starters')">Starters</button>
+      <button class="menu-tab" onclick="switchTab(event,'mains')">Main Courses</button>
+      <button class="menu-tab" onclick="switchTab(event,'drinks')">Drinks & Wine</button>
+      <button class="menu-tab" onclick="switchTab(event,'desserts')">Desserts</button>
+    </div>
+
+    <!-- BREAKFAST -->
+    <div id="tab-breakfast" class="menu-panel active">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Paçë Koke</div>
+            <div class="menu-item-desc">Traditional Albanian head soup — slow-cooked, aromatic, the original morning ritual of Gjirokastër</div>
+            <span class="menu-item-badge">House Specialty</span>
+          </div>
+          <div class="menu-item-price">300 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mapo Waffles</div>
+            <div class="menu-item-desc">Crispy Belgian-style waffles with local honey, seasonal fruit and fresh cream</div>
+          </div>
+          <div class="menu-item-price">500 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Spinach & Eggs</div>
+            <div class="menu-item-desc">Sautéed fresh spinach with free-range eggs, olive oil and a hint of garlic</div>
+          </div>
+          <div class="menu-item-price">400 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Fresh Smoothie Bowl</div>
+            <div class="menu-item-desc">Seasonal fruits blended fresh, topped with granola and local wildflower honey</div>
+          </div>
+          <div class="menu-item-price">450 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Byrek me Spinaq</div>
+            <div class="menu-item-desc">Flaky Albanian pastry filled with spinach and feta — baked fresh each morning</div>
+            <span class="menu-item-badge">Vegetarian</span>
+          </div>
+          <div class="menu-item-price">350 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Traditional Cheese Platter</div>
+            <div class="menu-item-desc">Assortment of aged and fresh Albanian cheeses with olives and fresh bread</div>
+          </div>
+          <div class="menu-item-price">550 L</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STARTERS -->
+    <div id="tab-starters" class="menu-panel">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mapo Signature Salad</div>
+            <div class="menu-item-desc">Fresh garden vegetables, house dressing, toasted nuts, and herbs from our kitchen garden</div>
+            <span class="menu-item-badge">Must Try</span>
+          </div>
+          <div class="menu-item-price">600 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Pasha's Soup</div>
+            <div class="menu-item-desc">A Greek-inspired beaten-egg and lemon soup with tender lamb meatballs — a beloved classic</div>
+            <span class="menu-item-badge">House Specialty</span>
+          </div>
+          <div class="menu-item-price">700 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Herb-Sprinkled Chips</div>
+            <div class="menu-item-desc">Hand-cut potatoes fried golden with rosemary, thyme and a sprinkle of sea salt</div>
+          </div>
+          <div class="menu-item-price">350 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mezze Platter</div>
+            <div class="menu-item-desc">A generous spread of hummus, tzatziki, roasted peppers, stuffed grape leaves and fresh bread</div>
+            <span class="menu-item-badge">Vegetarian</span>
+          </div>
+          <div class="menu-item-price">900 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Grilled Vegetables</div>
+            <div class="menu-item-desc">Seasonal vegetables char-grilled and dressed with extra virgin olive oil and fresh herbs</div>
+          </div>
+          <div class="menu-item-price">500 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Albanian Bruschetta</div>
+            <div class="menu-item-desc">Toasted village bread topped with fresh tomatoes, basil and aged local cheese</div>
+          </div>
+          <div class="menu-item-price">450 L</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAINS -->
+    <div id="tab-mains" class="menu-panel">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Tavë Kosi</div>
+            <div class="menu-item-desc">The iconic Albanian dish — slow-roasted lamb baked with eggs and yogurt. A national treasure.</div>
+            <span class="menu-item-badge">National Dish</span>
+          </div>
+          <div class="menu-item-price">1100 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Roli Gici e Mbushur</div>
+            <div class="menu-item-desc">Grilled stuffed pork roll with herbs, garlic and a touch of Albanian spice blend</div>
+            <span class="menu-item-badge">Chef's Pick</span>
+          </div>
+          <div class="menu-item-price">1200 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Slow-Braised Lamb</div>
+            <div class="menu-item-desc">Tender mountain lamb braised for hours in local wine, rosemary and root vegetables</div>
+          </div>
+          <div class="menu-item-price">1300 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Stuffed Peppers & Aubergine</div>
+            <div class="menu-item-desc">Seasonal peppers and aubergines filled with a fragrant rice and herb stuffing, baked to perfection</div>
+            <span class="menu-item-badge">Vegetarian</span>
+          </div>
+          <div class="menu-item-price">900 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Grilled Sea Bass</div>
+            <div class="menu-item-desc">Fresh Ionian sea bass simply grilled with olive oil, lemon and fresh herbs</div>
+          </div>
+          <div class="menu-item-price">1400 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Lamb & Vegetable Stew</div>
+            <div class="menu-item-desc">A hearty countryside stew with seasonal vegetables, slow-cooked in clay pot</div>
+          </div>
+          <div class="menu-item-price">1000 L</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div id="tab-drinks" class="menu-panel">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mapo Espresso</div>
+            <div class="menu-item-desc">Expertly pulled double espresso — the reason many guests come back every morning</div>
+            <span class="menu-item-badge">Best Coffee in Town</span>
+          </div>
+          <div class="menu-item-price">120 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Fresh Smoothie</div>
+            <div class="menu-item-desc">Blended to order with seasonal Albanian fruits — ask your server for today's special blend</div>
+          </div>
+          <div class="menu-item-price">350 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">House White Wine</div>
+            <div class="menu-item-desc">A crisp, easy-drinking white from Albania's renowned Berat valley vineyards</div>
+          </div>
+          <div class="menu-item-price">600 L / bottle</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">House Red Wine</div>
+            <div class="menu-item-desc">A robust southern Albanian red, pairs beautifully with lamb and slow-cooked mains</div>
+          </div>
+          <div class="menu-item-price">650 L / bottle</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Raki (Local Brandy)</div>
+            <div class="menu-item-desc">Traditional Albanian grape or mulberry raki — the proper way to begin or end any meal</div>
+            <span class="menu-item-badge">Albanian Tradition</span>
+          </div>
+          <div class="menu-item-price">200 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Craft Beer</div>
+            <div class="menu-item-desc">Selection of local and regional craft beers, served ice cold</div>
+          </div>
+          <div class="menu-item-price">350 L</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div id="tab-desserts" class="menu-panel">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Baklava</div>
+            <div class="menu-item-desc">House-made flaky pastry layered with walnuts and local wildflower honey syrup</div>
+            <span class="menu-item-badge">Highly Recommended</span>
+          </div>
+          <div class="menu-item-price">400 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Trilece</div>
+            <div class="menu-item-desc">The beloved Albanian three-milk cake — moist, creamy and impossibly light</div>
+            <span class="menu-item-badge">Albanian Favourite</span>
+          </div>
+          <div class="menu-item-price">450 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Seasonal Fruit Plate</div>
+            <div class="menu-item-desc">Whatever the season offers — fresh-cut and dressed with a drizzle of local honey</div>
+            <span class="menu-item-badge">Seasonal</span>
+          </div>
+          <div class="menu-item-price">350 L</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Kadaif</div>
+            <div class="menu-item-desc">Shredded wheat pastry soaked in honey syrup, stuffed with crushed pistachios</div>
+          </div>
+          <div class="menu-item-price">400 L</div>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:28px;font-size:.78rem;color:rgba(245,240,232,.3);letter-spacing:.1em">
+      * Prices in Albanian Lekë (L). Menu changes seasonally. Ask your server about today's specials.
+    </p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <p class="section-label">Gallery</p>
+    <h2 class="section-title">A glimpse of <em>Mapo</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-cell" style="background:linear-gradient(135deg,#2a1a0e,#4a2e18)">
+      <span class="gallery-icon">🏺</span>
+      <div class="gallery-cell-label">The Interior</div>
+    </div>
+    <div class="gallery-cell" style="background:linear-gradient(135deg,#1e2a1a,#2e3e24)">
+      <span class="gallery-icon">🥗</span>
+      <div class="gallery-cell-label">Mapo Salad</div>
+    </div>
+    <div class="gallery-cell" style="background:linear-gradient(135deg,#2a1a0e,#3e2814)">
+      <span class="gallery-icon">🍖</span>
+      <div class="gallery-cell-label">Slow Roast Lamb</div>
+    </div>
+    <div class="gallery-cell" style="background:linear-gradient(135deg,#1a1e2a,#24283e)">
+      <span class="gallery-icon">🌆</span>
+      <div class="gallery-cell-label">Old Town View</div>
+    </div>
+    <div class="gallery-cell" style="background:linear-gradient(135deg,#2a1a0e,#5a3020)">
+      <span class="gallery-icon">☕</span>
+      <div class="gallery-cell-label">Morning Coffee</div>
+    </div>
+    <div class="gallery-cell" style="background:linear-gradient(135deg,#1a2a1a,#203020)">
+      <span class="gallery-icon">🍷</span>
+      <div class="gallery-cell-label">Albanian Wines</div>
+    </div>
+    <div class="gallery-cell" style="background:linear-gradient(135deg,#2a2a1a,#3e3e24)">
+      <span class="gallery-icon">🏛️</span>
+      <div class="gallery-cell-label">Outdoor Terrace</div>
+    </div>
+    <div class="gallery-cell" style="background:linear-gradient(135deg,#2a1a1a,#3e2828)">
+      <span class="gallery-icon">🥘</span>
+      <div class="gallery-cell-label">Tavë Kosi</div>
+    </div>
+    <div class="gallery-cell" style="background:linear-gradient(135deg,#1a1a2a,#282838)">
+      <span class="gallery-icon">🌿</span>
+      <div class="gallery-cell-label">Fresh Ingredients</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header">
+    <p class="section-label reveal">Guest Reviews</p>
+    <h2 class="section-title reveal">What our guests <em>are saying</em></h2>
+    <div class="divider reveal"></div>
+  </div>
+
+  <div class="reviews-layout">
+    <div class="rating-summary reveal">
+      <div class="rating-big">4.1</div>
+      <div class="rating-stars">★★★★☆</div>
+      <div class="rating-count">Based on 117+ reviews</div>
+      <div class="rating-bars">
+        <div class="rating-bar-row"><span>5</span><div class="bar-bg"><div class="bar-fill" style="width:45%"></div></div></div>
+        <div class="rating-bar-row"><span>4</span><div class="bar-bg"><div class="bar-fill" style="width:28%"></div></div></div>
+        <div class="rating-bar-row"><span>3</span><div class="bar-bg"><div class="bar-fill" style="width:15%"></div></div></div>
+        <div class="rating-bar-row"><span>2</span><div class="bar-bg"><div class="bar-fill" style="width:8%"></div></div></div>
+        <div class="rating-bar-row"><span>1</span><div class="bar-bg"><div class="bar-fill" style="width:4%"></div></div></div>
+      </div>
+      <div class="badge-ta">Travelers' Choice 2024</div>
+    </div>
+
+    <div class="reviews-list">
+      <div class="review-card reveal">
+        <div class="review-header">
+          <div>
+            <div class="reviewer-name">James R.</div>
+            <div class="review-meta">United Kingdom · May 2024</div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <div class="review-title">One of the best meals in the entire country</div>
+        <div class="review-text">My girlfriend and I ate one of the best meals we had in all of Albania here. Definitely try the Mapo salad and Pasha's soup — a Greek, beaten-egg and lemon broth with lamb meatballs. Our server spoke excellent English and had fantastic stories of life atop 2,000 years of history. Road repair isn't easy when 5 metres below you are Roman, Greek and Ottoman artefacts!</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-header">
+          <div>
+            <div class="reviewer-name">Sophie M.</div>
+            <div class="review-meta">Australia · March 2024</div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <div class="review-title">Impressed by the seasonal approach</div>
+        <div class="review-text">My fiancé and I popped in during the off season. I was genuinely impressed — the food is seasonal! If it's not in season, it's simply not on the menu. The house wine was easy to drink, the food was delicious, and the service was among the best we encountered in Albania. The music and ambiance made the whole experience memorable.</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-header">
+          <div>
+            <div class="reviewer-name">Elena K.</div>
+            <div class="review-meta">Albania · July 2024</div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <div class="review-title">Perfect blend of tradition and modernity</div>
+        <div class="review-text">I loved how Mapo combines modern design with Albanian tradition — industrial lamps, plywood accents, pastel tones, like something from a Scandinavian design magazine. The coffee is excellent, the staff are friendly, and the location right at the heart of the bazaar is unbeatable. The chairs are incredibly comfortable too — I stayed much longer than planned!</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-header">
+          <div>
+            <div class="reviewer-name">Thomas B.</div>
+            <div class="review-meta">France · June 2024</div>
+          </div>
+          <div class="review-stars">★★★★☆</div>
+        </div>
+        <div class="review-title">Excellent terrace, abundant and affordable</div>
+        <div class="review-text">Coming over from Sarandë and heading up to the old town, we spotted this pleasant little terrace and stopped for lunch. What a good decision — spinach and eggs, herb-sprinkled chips, salad and beer were restorative. The waiter was wonderfully attentive. Recommended for anyone wanting an abundant and highly affordable lunch on a warm Albanian afternoon.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEAVE A REVIEW -->
+  <div class="review-form-wrap reveal">
+    <h3 class="review-form-title">Share Your Experience</h3>
+    <form id="reviewForm" onsubmit="submitReview(event)">
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Your Name</label>
+          <input type="text" placeholder="E.g. Maria K." required>
+        </div>
+        <div class="form-field">
+          <label>Country / City</label>
+          <input type="text" placeholder="E.g. Tirana, Albania">
+        </div>
+        <div class="form-field">
+          <label>Review Title</label>
+          <input type="text" placeholder="Sum up your experience..." required>
+        </div>
+        <div class="form-field">
+          <label>Your Rating</label>
+          <div class="star-select">
+            <button type="button" class="star-btn" onclick="setStars(1)">★</button>
+            <button type="button" class="star-btn" onclick="setStars(2)">★</button>
+            <button type="button" class="star-btn" onclick="setStars(3)">★</button>
+            <button type="button" class="star-btn" onclick="setStars(4)">★</button>
+            <button type="button" class="star-btn" onclick="setStars(5)">★</button>
+          </div>
+        </div>
+        <div class="form-field full">
+          <label>Your Review</label>
+          <textarea rows="5" placeholder="Tell us about your experience — the food, atmosphere, service..." required></textarea>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn">Submit Review</button>
+      <div class="form-success" id="reviewSuccess">
+        ✓ Thank you for your review! It will appear after moderation.
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- INFO -->
+<section id="info">
+  <div style="max-width:1200px;margin:0 auto 60px">
+    <p class="section-label reveal">Find Us</p>
+    <h2 class="section-title reveal">Visit <em>Mapo</em></h2>
+    <div class="divider reveal"></div>
+  </div>
+  <div class="info-grid">
+    <div class="reveal">
+      <div class="info-block-title">Opening Hours</div>
+      <ul class="hours-list">
+        <li class="today"><span>Monday</span><span>7:00 AM – 11:00 PM</span></li>
+        <li><span>Tuesday</span><span>7:00 AM – 11:00 PM</span></li>
+        <li><span>Wednesday</span><span>7:00 AM – 11:00 PM</span></li>
+        <li><span>Thursday</span><span>7:00 AM – 11:00 PM</span></li>
+        <li><span>Friday</span><span>7:00 AM – 11:00 PM</span></li>
+        <li><span>Saturday</span><span>7:00 AM – 11:00 PM</span></li>
+        <li><span>Sunday</span><span>7:00 AM – 11:00 PM</span></li>
+      </ul>
+      <p style="margin-top:20px;font-size:.78rem;color:rgba(245,240,232,.3);letter-spacing:.08em">Kitchen closes 30 minutes before closing time.</p>
+    </div>
+    <div class="reveal">
+      <div class="info-block-title">Contact & Location</div>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div class="contact-text">Rruga Gjin Zenebisi<br>Sheshi Çerçiz Topulli 5<br>Gjirokastër 6002, Albania</div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <div class="contact-text"><a href="tel:+355698500197">+355 69 850 0197</a></div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🌐</span>
+        <div class="contact-text">At the entrance to the Gjirokastër Bazaar, overlooking the main square.<br>A short walk from all old town hotels.</div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🚕</span>
+        <div class="contact-text">Taxi from the new town: approx. 300–500 L<br>Ask for Sheshi Çerçiz Topulli</div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🅿️</span>
+        <div class="contact-text">Parking available near the lower bazaar entrance</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="info-block-title">Find Us</div>
+      <div class="map-placeholder">
+        <span>🗺️</span>
+        <p>Sheshi Çerçiz Topulli</p>
+        <p>Gjirokastër, Albania</p>
+        <a href="https://maps.google.com/?q=Mapo+Restaurant+Gjirokaster" target="_blank" style="margin-top:16px;display:inline-block;padding:10px 20px;border:1px solid rgba(184,149,90,.4);color:var(--gold);font-size:.75rem;letter-spacing:.15em;text-decoration:none;text-transform:uppercase">Open in Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">MAPO</div>
+      <div class="footer-tagline">Gjirokastër · Albania · Since the Cobblestones</div>
+    </div>
+    <nav class="footer-nav">
+      <a href="#about">Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#info">Visit Us</a>
+      <a href="#" onclick="openModal(event)">Reserve</a>
+    </nav>
+  </div>
+  <div class="footer-copy">© 2024 Mapo Restaurant. Sheshi Çerçiz Topulli 5, Gjirokastër, Albania. +355 69 850 0197</div>
+</footer>
+
+<!-- FLOATING BUTTON -->
+<button class="float-btn" onclick="openModal(event)">Reserve a Table</button>
+
+<!-- RESERVATION MODAL -->
+<div class="modal-overlay" id="reserveModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">Reserve a Table</div>
+    <div class="modal-sub">We look forward to welcoming you to Mapo</div>
+    <form onsubmit="submitReservation(event)">
+      <div class="form-grid" style="margin-bottom:0">
+        <div class="form-field">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name" required>
+        </div>
+        <div class="form-field">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+355 ...">
+        </div>
+        <div class="form-field">
+          <label>Date</label>
+          <input type="date" required>
+        </div>
+        <div class="form-field">
+          <label>Time</label>
+          <select required>
+            <option value="">Select time</option>
+            <option>7:00 AM</option><option>8:00 AM</option><option>9:00 AM</option>
+            <option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option>
+            <option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option>
+            <option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option>
+            <option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option>
+            <option>10:00 PM</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Number of Guests</label>
+          <select required>
+            <option value="">Select</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7-10</option><option>10+</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Seating Preference</label>
+          <select>
+            <option>No preference</option>
+            <option>Outdoor Terrace</option>
+            <option>Indoor Table</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label>Special Requests</label>
+          <textarea rows="3" placeholder="Dietary requirements, special occasions, accessibility needs..."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn">Confirm Reservation</button>
+      <div class="form-success" id="reserveSuccess">
+        ✓ Reservation received! We will contact you to confirm.
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 80);
+});
+document.querySelectorAll('a,button,.menu-tab,.gallery-cell').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2.5)'; cursor.style.background = '#d4a96a'; });
+  el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; cursor.style.background = '#b8955a'; });
+});
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Menu tabs
+function switchTab(e, id) {
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+// Stars
+let selectedStars = 0;
+function setStars(n) {
+  selectedStars = n;
+  document.querySelectorAll('.star-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i < n);
+  });
+}
+
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Modal
+function openModal(e) { e.preventDefault(); document.getElementById('reserveModal').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal() { document.getElementById('reserveModal').classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('reserveModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+// Form submissions
+function submitReview(e) {
+  e.preventDefault();
+  document.getElementById('reviewSuccess').style.display = 'block';
+  e.target.reset(); selectedStars = 0;
+  document.querySelectorAll('.star-btn').forEach(b => b.classList.remove('active'));
+  setTimeout(() => { document.getElementById('reviewSuccess').style.display='none'; }, 5000);
+}
+function submitReservation(e) {
+  e.preventDefault();
+  document.getElementById('reserveSuccess').style.display = 'block';
+  setTimeout(() => { closeModal(); document.getElementById('reserveSuccess').style.display='none'; }, 3000);
+}
+</script>
+</body>
+</html>
